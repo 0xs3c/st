@@ -95,33 +95,34 @@ unsigned int tabspaces = 8;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* 8 normal colors */
-	"black",
-	"red3",
-	"green3",
-	"yellow3",
-	"blue2",
-	"magenta3",
-	"cyan3",
-	"gray90",
 
-	/* 8 bright colors */
-	"gray50",
-	"red",
-	"green",
-	"yellow",
-	"#5c5cff",
-	"magenta",
-	"cyan",
-	"white",
+    /* 8 normal colors */
+    "#282A30", /* 0: black / bg */
+    "#bf616a", /* 1: red */
+    "#a3be8c", /* 2: green */
+    "#ebcb8b", /* 3: yellow */
+    "#81a1c1", /* 4: blue */
+    "#b48ead", /* 5: magenta */
+    "#88c0d0", /* 6: cyan */
+    "#d8dee9", /* 7: white / fg */
 
-	[255] = 0,
+    /* 8 bright colors */
+    "#4c566a", /* 8: bright black */
+    "#bf616a", /* 9: bright red */
+    "#a3be8c", /* 10: bright green */
+    "#ebcb8b", /* 11: bright yellow */
+    "#81a1c1", /* 12: bright blue */
+    "#b48ead", /* 13: bright magenta */
+    "#8fbcbb", /* 14: bright cyan */
+    "#efe9f0", /* 15: bright white */
+    
+    /* special colors */
+    [255] = 0,
+    [256] = "#282A30", /* background */
+    [257] = "#d6cfcf", /* foreground */
+    [258] = "#d6cfcf", /* cursor */
 
-	/* more colors can be added after 255 to use with DefaultXX */
-	"#cccccc",
-	"#555555",
-	"gray90", /* default foreground colour */
-	"black", /* default background colour */
+
 };
 
 
@@ -129,10 +130,10 @@ static const char *colorname[] = {
  * Default colors (colorname index)
  * foreground, background, cursor, reverse cursor
  */
-unsigned int defaultfg = 258;
-unsigned int defaultbg = 259;
-unsigned int defaultcs = 256;
-static unsigned int defaultrcs = 257;
+unsigned int defaultfg = 257;
+unsigned int defaultbg = 256;
+unsigned int defaultcs = 258;
+static unsigned int defaultrcs = 258;
 
 /*
  * Default shape of cursor
